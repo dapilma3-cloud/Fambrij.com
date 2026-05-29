@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghana Farmland Investment Guide – Fambrij</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* ── Fambrij Brand Palette ── */
+    --earth-primary: #5a7a52;       /* muted organic green — Farmer */
+    --earth-mid: #7a9e6e;
+    --earth-light: #e8f0e5;
+    --slate-primary: #3b5068;       /* slate blue — Driver/Logistics */
+    --slate-mid: #4e6a84;
+    --terracotta: #b5714a;          /* warm terracotta accent */
+
+    --bg: #f4f5f2;                  /* calm off-white with green undertone */
+    --surface: #ffffff;
+    --border: #c2c9c0;
+    --border-light: #e4e8e2;
+    --text: #1e2420;
+    --text-muted: #4a5548;
+    --text-light: #6e7a6c;
+    --link: #3b5068;
+    --link-visited: #5a7a52;
+    --link-hover: #4e6a84;
+    --accent: #5a7a52;
+    --accent-light: #e8f0e5;
+    --header-bg: #ffffff;
+    --nav-bg: #f0f2ee;
+    --toc-bg: #f0f2ee;
+    --infobox-bg: #f4f5f2;
+    --table-header: #e4e8e2;
+    --table-alt: #f4f5f2;
+    --warning-bg: #fef6e4;
+    --warning-border: #c8944a;
+    --sidebar-width: 260px;
+    --content-max: 960px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lora', 'Georgia', serif;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; color: var(--link-hover); }
+  a:visited { color: var(--link-visited); }
+
+  /* ── TOPBAR ── */
+  #topbar {
+    background: #fff;
+    border-bottom: 2px solid var(--border-light);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 6px rgba(58,80,104,0.07);
+  }
+
+  #topbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'DM Serif Display', 'Georgia', serif;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--slate-primary);
+    font-weight: normal;
+    text-decoration: none;
+  }
+
+  #topbar-logo .logo-wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  #topbar-logo .logo-wordmark span.brand-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--slate-primary);
+    letter-spacing: -0.01em;
+  }
+
+  #topbar-logo .logo-wordmark span.brand-tagline {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--earth-primary);
+    font-family: 'Georgia', serif;
+    font-style: italic;
+  }
+
+  #search-bar {
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  #search-bar input {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 4px 10px;
+    font-size: 13px;
+    width: 240px;
+    font-family: inherit;
+    outline: none;
+    background: #fff;
+  }
+
+  #search-bar input:focus { border-color: var(--link); }
+
+  #search-bar button {
+    background: var(--nav-bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  #topbar-links {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex; gap: 14px;
+  }
+
+  #topbar-links a { color: var(--text-muted); font-size: 12px; }
+
+  /* ── LAYOUT ── */
+  #page-wrap {
+    display: flex;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 16px;
+    gap: 24px;
+  }
+
+  /* ── LEFT SIDEBAR ── */
+  #sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    padding-top: 20px;
+  }
+
+  .side-box {
+    border: 1px solid var(--border-light);
+    background: var(--surface);
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+
+  /* .side-box-title — defined in brand overrides section below */
+
+  .side-box ul {
+    list-style: none;
+    padding: 6px 0;
+  }
+
+  .side-box ul li a {
+    display: block;
+    padding: 3px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .side-box ul li a:hover { background: var(--border-light); }
+
+  .side-nav-section {
+    padding: 4px 10px 2px;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── MAIN CONTENT ── */
+  #content {
+    flex: 1;
+    min-width: 0;
+    padding-top: 20px;
+    padding-bottom: 60px;
+  }
+
+  .side-box { font-family: 'DM Sans', sans-serif; }
+  .side-box-title { font-family: 'DM Sans', sans-serif; }
+  #tabs { font-family: 'DM Sans', sans-serif; }
+  #search-bar input, #search-bar button { font-family: 'DM Sans', sans-serif; }
+  #topbar-links { font-family: 'DM Sans', sans-serif; }
+  .step-num { font-family: 'DM Sans', sans-serif; }
+  .badge { font-family: 'DM Sans', sans-serif; }
+  caption { font-family: 'DM Sans', sans-serif; }
+
+  #firstHeading {
+    font-family: 'DM Serif Display', 'Georgia', serif;
+    font-size: 28px;
+    font-weight: normal;
+    border-bottom: 2px solid var(--earth-light);
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    color: var(--slate-primary);
+    line-height: 1.3;
+  }
+
+  h2.section-heading {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: normal;
+    border-bottom: 1px solid var(--border-light);
+    margin: 28px 0 12px;
+    padding-bottom: 4px;
+    color: var(--slate-primary);
+    clear: both;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: -10px;
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  /* ── TABS ── */
+  #tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+    font-size: 13px;
+    gap: 0;
+  }
+
+  .tab {
+    padding: 6px 14px;
+    border: 1px solid transparent;
+    border-bottom: none;
+    cursor: pointer;
+    background: var(--bg);
+    color: var(--text-muted);
+    margin-bottom: -1px;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .tab.active {
+    background: #fff;
+    border-color: var(--border);
+    border-bottom-color: #fff;
+    color: var(--slate-primary);
+    font-weight: bold;
+  }
+
+  /* ── INFOBOX (right-floated summary) ── */
+  .infobox {
+    float: right;
+    clear: right;
+    margin: 0 0 18px 24px;
+    border: 1px solid var(--border);
+    background: var(--infobox-bg);
+    font-size: 13px;
+    width: 280px;
+    max-width: 46%;
+  }
+
+  .infobox-title {
+    background: var(--slate-primary);
+    color: #fff;
+    text-align: center;
+    padding: 7px 10px;
+    font-weight: bold;
+    font-size: 13.5px;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  .infobox-image {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg, #c8e6c9, #a5d6a7, #81c784, #66bb6a);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .infobox-image-placeholder {
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(135deg, #2d5a27, #3a6c41, #4caf50 60%, #8bc34a);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: #fff; gap: 6px;
+  }
+
+  .infobox-image-placeholder .map-icon { font-size: 40px; }
+  .infobox-image-placeholder span { font-size: 12px; opacity: 0.85; }
+
+  .infobox table { width: 100%; border-collapse: collapse; }
+  .infobox td { padding: 4px 8px; vertical-align: top; border-top: 1px solid var(--border-light); font-size: 12.5px; }
+  .infobox td:first-child { font-weight: bold; white-space: nowrap; color: var(--text-muted); width: 42%; }
+  .infobox caption { font-size: 11px; color: var(--text-muted); padding: 4px 8px; }
+
+  /* ── LEAD TEXT ── */
+  .lead-p { margin-bottom: 12px; }
+  .lead-p:first-of-type::first-letter {
+    float: left; font-size: 52px; line-height: 0.75;
+    padding: 8px 6px 0 0;
+    font-family: 'DM Serif Display', Georgia, serif;
+    color: var(--slate-primary);
+  }
+
+  /* ── TOC ── */
+  #toc {
+    background: var(--toc-bg);
+    border: 1px solid var(--border-light);
+    display: inline-block;
+    padding: 12px 18px 14px;
+    margin: 16px 0 20px;
+    min-width: 220px;
+    max-width: 400px;
+    font-size: 13px;
+  }
+
+  #toc-title {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  #toc ol { padding-left: 20px; margin: 0; }
+  #toc li { margin: 3px 0; }
+  #toc > ol > li { font-weight: bold; }
+  #toc > ol > li > ol { font-weight: normal; padding-left: 18px; }
+  #toc a { color: var(--link); }
+
+  /* ── HEADINGS ── */
+  /* h2.section-heading defined above in font overrides */
+
+  h3.sub-heading {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 18px 0 8px;
+  }
+
+  h4.sub-sub-heading {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 14px 0 6px;
+  }
+
+  p { margin-bottom: 12px; }
+
+  /* ── TABLES ── */
+  .wiki-table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 14px 0 18px;
+    font-size: 13px;
+    clear: both;
+  }
+
+  .wiki-table th {
+    background: var(--table-header);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    text-align: left;
+    font-weight: bold;
+  }
+
+  .wiki-table td {
+    border: 1px solid var(--border-light);
+    padding: 5px 10px;
+    vertical-align: top;
+  }
+
+  .wiki-table tr:nth-child(even) td { background: var(--table-alt); }
+  .wiki-table caption {
+    font-size: 12px; color: var(--text-muted);
+    margin-bottom: 4px; text-align: left; font-style: italic;
+  }
+
+  /* ── NOTICE BOXES ── */
+  .notice {
+    border-left: 4px solid var(--warning-border);
+    background: var(--warning-bg);
+    padding: 10px 14px;
+    margin: 14px 0;
+    font-size: 13px;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+
+  .notice-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  .notice-green {
+    border-left-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  /* ── CITATION / REF ── */
+  sup { font-size: 10px; }
+  sup a { color: var(--link); text-decoration: none; }
+  sup a:hover { text-decoration: underline; }
+
+  .reflist {
+    font-size: 12px;
+    column-count: 2;
+    column-gap: 24px;
+    margin-top: 8px;
+  }
+
+  .reflist ol { padding-left: 18px; }
+  .reflist li { margin-bottom: 4px; break-inside: avoid; }
+
+  /* ── STEP CARDS ── */
+  .step-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+
+  .step-card {
+    border: 1px solid var(--border-light);
+    background: var(--surface);
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .step-num {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  .step-card h4 { font-size: 14px; margin: 0 0 6px; }
+
+  /* ── CATEGORIES ── */
+  #catlinks {
+    border-top: 1px solid var(--border-light);
+    margin-top: 32px;
+    padding-top: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  #catlinks a { color: var(--link); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--nav-bg);
+    border-top: 1px solid var(--border-light);
+    padding: 20px 24px;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  footer a { color: var(--text-muted); }
+
+  /* ── CLEARFIX ── */
+  .clearfix::after { content: ''; display: table; clear: both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    #sidebar { display: none; }
+    .infobox { float: none; width: 100%; max-width: 100%; margin: 0 0 18px; }
+    .step-grid { grid-template-columns: 1fr; }
+    #search-bar input { width: 150px; }
+    .reflist { column-count: 1; }
+    #topbar-links { display: none; }
+  }
+
+  /* ── PULL QUOTE ── */
+  blockquote.pull {
+    border-left: 3px solid var(--terracotta);
+    margin: 16px 0;
+    padding: 8px 16px;
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 14.5px;
+    background: var(--accent-light);
+  }
+
+  .side-box-title {
+    background: var(--table-header);
+    border-bottom: 1px solid var(--border-light);
+    padding: 6px 10px;
+    font-weight: bold;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--slate-primary);
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: bold;
+    vertical-align: middle;
+  }
+  .badge-green { background: var(--accent); color: #fff; }
+  .badge-amber { background: #e6a817; color: #fff; }
+  .badge-blue { background: var(--link); color: #fff; }
+
+  /* ── HIGHLIGHT ── */
+  mark { background: #fef3b0; padding: 0 2px; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <a id="topbar-logo" href="#">
+    <!-- Fambrij SVG Logo: Tri-Point + Bridge Path -->
+    <svg width="44" height="36" viewBox="0 0 44 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Fambrij logo mark">
+      <!-- Bridge path / road line spanning all three nodes -->
+      <path d="M7 28 Q22 10 37 10" stroke="#c8944a" stroke-width="1.6" stroke-linecap="round" fill="none" stroke-dasharray="0"/>
+      <!-- Three stakeholder nodes: Farmer (bottom-left), Driver (top-right), Buyer (bottom-right implied by curve) -->
+      <!-- Farmer node — earth green -->
+      <circle cx="7" cy="28" r="5" fill="#5a7a52"/>
+      <circle cx="7" cy="28" r="3" fill="#7a9e6e"/>
+      <!-- Driver / Logistics node — slate blue -->
+      <circle cx="37" cy="10" r="5" fill="#3b5068"/>
+      <circle cx="37" cy="10" r="3" fill="#4e6a84"/>
+      <!-- Buyer / Market node — off-center balanced point -->
+      <circle cx="22" cy="30" r="5" fill="#b5714a"/>
+      <circle cx="22" cy="30" r="3" fill="#c8914a" opacity="0.85"/>
+      <!-- Connecting soft lines between all three -->
+      <line x1="7" y1="28" x2="22" y2="30" stroke="#c2c9c0" stroke-width="1" stroke-linecap="round"/>
+      <line x1="22" y1="30" x2="37" y2="10" stroke="#c2c9c0" stroke-width="1" stroke-linecap="round"/>
+      <line x1="7" y1="28" x2="37" y2="10" stroke="#c2c9c0" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 2"/>
+    </svg>
+    <div class="logo-wordmark">
+      <span class="brand-name">fambrij</span>
+      <span class="brand-tagline">Farmer · Driver · Buyer</span>
+    </div>
+  </a>
+  <div id="search-bar">
+    <input type="text" placeholder="Search Fambrij…" aria-label="Search">
+    <button>Search</button>
+  </div>
+  <div id="topbar-links">
+    <a href="#">Article</a>
+    <a href="#">Talk</a>
+    <a href="#">Edit</a>
+    <a href="#">History</a>
+    <a href="#">Contribute</a>
+  </div>
+</div>
+
+<!-- PAGE WRAP -->
+<div id="page-wrap">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="side-box">
+      <div class="side-box-title">Navigation</div>
+      <ul>
+        <li><a href="#">🏠 Main page</a></li>
+        <li><a href="#">📋 Contents</a></li>
+        <li><a href="#">🔀 Random article</a></li>
+        <li><a href="#">About Fambrij</a></li>
+        <li><a href="#">Contact us</a></li>
+      </ul>
+    </div>
+
+    <div class="side-box">
+      <div class="side-box-title">Contribute</div>
+      <ul>
+        <li><a href="#">Learn to edit</a></li>
+        <li><a href="#">Community portal</a></li>
+        <li><a href="#">Recent changes</a></li>
+        <li><a href="#">Upload file</a></li>
+      </ul>
+    </div>
+
+    <div class="side-box">
+      <div class="side-box-title">Ghana Agriculture</div>
+      <div class="side-nav-section">Regions</div>
+      <ul>
+        <li><a href="#northern">Northern Savannah</a></li>
+        <li><a href="#southern">Southern Forest Belt</a></li>
+        <li><a href="#coastal">Coastal Zones</a></li>
+      </ul>
+      <div class="side-nav-section">Topics</div>
+      <ul>
+        <li><a href="#soils">Soil Profiles</a></li>
+        <li><a href="#crops">Crop Suitability</a></li>
+        <li><a href="#land-law">Land Law (Act 1036)</a></li>
+        <li><a href="#acquisition">Acquisition Guide</a></li>
+        <li><a href="#conflict">Conflict Mitigation</a></li>
+      </ul>
+      <div class="side-nav-section">Related</div>
+      <ul>
+        <li><a href="#">GIDA Irrigation Schemes</a></li>
+        <li><a href="#">MiDA Agro-Parks</a></li>
+        <li><a href="#">Customary Land Secretariats</a></li>
+        <li><a href="#">Land Act, 2020</a></li>
+      </ul>
+    </div>
+
+    <div class="side-box">
+      <div class="side-box-title">Tools</div>
+      <ul>
+        <li><a href="#">What links here</a></li>
+        <li><a href="#">Related changes</a></li>
+        <li><a href="#">Printable version</a></li>
+        <li><a href="#">Download as PDF</a></li>
+        <li><a href="#">Cite this article</a></li>
+      </ul>
+    </div>
+
+    <div class="side-box">
+      <div class="side-box-title">Languages</div>
+      <ul>
+        <li><a href="#">Akan</a></li>
+        <li><a href="#">Twi</a></li>
+        <li><a href="#">Hausa</a></li>
+        <li><a href="#">Dagbani</a></li>
+        <li><a href="#">Ewe</a></li>
+        <li><a href="#">Français</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main id="content">
+    <!-- TABS -->
+    <div id="tabs">
+      <div class="tab active">Article</div>
+      <div class="tab">Talk</div>
+      <div class="tab">Edit</div>
+      <div class="tab">View history</div>
+    </div>
+
+    <!-- TITLE -->
+    <h1 id="firstHeading">Ghana Farmland Investment &amp; Settlement Guide</h1>
+    <p class="page-subtitle">Regional Crop Suitability, Customary Land Dynamics, and Agribusiness Acquisition Frameworks</p>
+
+    <!-- INFOBOX -->
+    <div class="infobox">
+      <div class="infobox-title">Ghana — Agricultural Overview</div>
+      <div class="infobox-image-placeholder">
+        <span class="map-icon">🇬🇭</span>
+        <span>West Africa · 23.85M hectares</span>
+      </div>
+      <table>
+        <tr><td>Country</td><td>Ghana, West Africa</td></tr>
+        <tr><td>Total area</td><td>23.85 million ha</td></tr>
+        <tr><td>Agricultural land</td><td>13.62 million ha (57.1%)</td></tr>
+        <tr><td>Under cultivation</td><td>6.33 million ha (26.5%)</td></tr>
+        <tr><td>Workforce in ag.</td><td>44.7%–48%</td></tr>
+        <tr><td>GDP contribution</td><td>19.5%–20.3%</td></tr>
+        <tr><td>Irrigated land</td><td>&lt;2% of agricultural land</td></tr>
+        <tr><td>Customary land</td><td>~80% of all land</td></tr>
+        <tr><td>Agro-eco zones</td><td>6 distinct zones</td></tr>
+        <tr><td>Land Act</td><td>Act 1036 (2020)</td></tr>
+        <caption>Source: MOFA, GIPC, FAO (2023–2026)</caption>
+      </table>
+    </div>
+
+    <!-- LEAD -->
+    <p class="lead-p"><b>Ghana</b> represents one of West Africa's premier agricultural investment destinations, with approximately <mark>13.62 million hectares</mark> of classified agricultural [...]
+
+    <p>This article — produced and maintained by <b>Fambrij</b> — provides a comprehensive reference guide for agricultural investors, commercial farmers, and settlement planners navigating G[...]
+
+    <p>Translating Ghana's biophysical potential into productive agribusiness requires addressing two structural constraints: an overwhelming reliance on rainfed production (less than 2% of agric[...]
+
+    <!-- TOC -->
+    <div id="toc">
+      <div id="toc-title">Contents</div>
+      <ol>
+        <li><a href="#soils">Biophysical Soil Profiles</a>
+          <ol>
+            <li><a href="#soils-north">Northern Regions</a></li>
+            <li><a href="#soils-south">Southern &amp; Coastal Regions</a></li>
+          </ol>
+        </li>
+        <li><a href="#crops">Regional Crop Suitability</a>
+          <ol>
+            <li><a href="#northern">Northern Savannah Zone</a></li>
+            <li><a href="#southern">Southern Forest &amp; Coastal Zone</a></li>
+          </ol>
+        </li>
+        <li><a href="#high-demand">High-Demand Agricultural Lands</a>
+          <ol>
+            <li><a href="#biophys-market">Biophysical vs Market Access</a></li>
+            <li><a href="#river-basins">River Basins &amp; Irrigation</a></li>
+            <li><a href="#processing">Processing Assets</a></li>
+          </ol>
+        </li>
+        <li><a href="#land-law">Customary Land Governance</a>
+          <ol>
+            <li><a href="#ownership">Ownership Categories</a></li>
+            <li><a href="#cls">Customary Land Secretariats</a></li>
+            <li><a href="#foreign">Foreign Ownership Restrictions</a></li>
+          </ol>
+        </li>
+        <li><a href="#acquisition">Land Acquisition Step-by-Step</a></li>
+        <li><a href="#conflict">Conflict Mitigation Strategies</a></li>
+        <li><a href="#refs">References</a></li>
+      </ol>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2 class="section-heading" id="soils">1. Biophysical Soil Profiles across Key Agricultural Regions</h2>
+
+    <p>The physical geography of Ghana is characterized by highly weathered soils whose agricultural productivity is determined by chemical properties such as pH, organic matter content, total ni[...]
+
+    <p>The coarse nature of many Ghanaian soil horizons adversely impacts water-holding capacity. Consequently, crop water stress is common during dry periods, even in high-rainfall southern fore[...]
+
+    <table class="wiki-table">
+      <caption>Table 1 — Soil chemical properties by administrative region (compiled from FAO, MOFA, and peer-reviewed sources)</caption>
+      <thead>
+        <tr>
+          <th>Region</th>
+          <th>pH Range</th>
+          <th>Organic Matter (%)</th>
+          <th>Total Nitrogen (%)</th>
+          <th>Available P (mg/kg)</th>
+          <th>Available Ca (mg/kg)</th>
+          <th>Soil Type &amp; Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Ashanti</b></td>
+          <td>4.3–7.8</td>
+          <td>1.5–3.0</td>
+          <td>0.1–0.3</td>
+          <td>0.1–12.0</td>
+          <td>50–100</td>
+          <td>Moderately acidic Forest Ochrosols; high natural fertility; responsive to P and K fertilization.</td>
+        </tr>
+        <tr>
+          <td><b>Brong Ahafo</b></td>
+          <td>3.5–6.7</td>
+          <td>0.3–1.7</td>
+          <td>N/A</td>
+          <td>0.1–64.3</td>
+          <td>16–140</td>
+          <td>Highly variable Forest and Savannah Ochrosols; acidic profiles in southern belts require lime management.</td>
+        </tr>
+        <tr>
+          <td><b>Greater Accra</b></td>
+          <td>5.4–8.2</td>
+          <td>0.1–1.7</td>
+          <td>0.05–0.9</td>
+          <td>0.8–144.0</td>
+          <td>14–470</td>
+          <td>Coastal clays and alluvial soils; neutral to alkaline; prone to salinization; high Ca capacity.</td>
+        </tr>
+        <tr>
+          <td><b>Northern</b></td>
+          <td>4.5–6.7</td>
+          <td>0.6–2.0</td>
+          <td>0.02–0.05</td>
+          <td>2.5–10.0</td>
+          <td>45–90</td>
+          <td>Weathered Savannah Ochrosols; extremely low nitrogen; sandy loams require organic matter inputs.</td>
+        </tr>
+        <tr>
+          <td><b>Upper East</b></td>
+          <td>5.1–6.8</td>
+          <td>1.1–2.5</td>
+          <td>0.06–0.14</td>
+          <td>1.8–14.8</td>
+          <td>44–152</td>
+          <td>Shallow upland granitic soils; fertile clay-rich valley bottoms but prone to seasonal flooding.</td>
+        </tr>
+        <tr>
+          <td><b>Upper West</b></td>
+          <td>6.0–6.8</td>
+          <td>0.5–1.3</td>
+          <td>0.01–0.07</td>
+          <td>2.0–7.4</td>
+          <td>52–152</td>
+          <td>Groundwater lateritic soils; shallow gravelly profiles; low water-holding capacity.</td>
+        </tr>
+        <tr>
+          <td><b>Western</b></td>
+          <td>3.8–7.1</td>
+          <td>1.0–5.7</td>
+          <td>0.06–5.4</td>
+          <td>0.4–11.3</td>
+          <td>28–420</td>
+          <td>Highly acidic Forest Oxysols; high organic matter in closed forests but heavily leached of nutrients.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <h2 class="section-heading" id="crops">2. Spatial Mapping of Regional Crop Suitability</h2>
+
+    <p>Ghana is divided into <b>six distinct agro-ecological zones</b> defined by climate, natural vegetation, and soil characteristics. This biophysical diversity dictates the geographic distrib[...]
+
+    <h3 class="sub-heading" id="northern">2.1 Northern Savannah and Transition Zone Regions</h3>
+
+    <p>The northern half of the country — spanning the <b>Northern, Savannah, North East, Upper West, and Upper East Regions</b> — is dominated by Guinea and Sudan Savannah zones. The predomi[...]
+
+    <p>A single <b>unimodal growing season</b> (May/June to September/October) restricts rainfed agriculture to a tight window. During the long dry season, dry harmattan conditions are highly sui[...]
+
+    <table class="wiki-table">
+      <caption>Table 2 — Northern Savannah and Transition Zone crop production summary</caption>
+      <thead>
+        <tr>
+          <th>Region</th>
+          <th>Key Districts</th>
+          <th>Dominant Crops</th>
+          <th>Soil / Vegetation</th>
+          <th>Key Markets</th>
+          <th>Processing Assets</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Northern</b></td>
+          <td>Savelugu-Nanton, Karaga, Kpandai</td>
+          <td>Rice, Maize, Sorghum, Soybeans, Yam, Cassava</td>
+          <td>Savannah Ochrosols, Alluvial clays</td>
+          <td>Tamale, Kpandai</td>
+          <td>Avnash Industries (20 mt/hr rice mill); Divine Brainz Ltd (3 mt/hr); Alsum Farms</td>
+        </tr>
+        <tr>
+          <td><b>Savannah</b></td>
+          <td>Bole, West Gonja (Damongo), East Gonja (Salaga)</td>
+          <td>Pineapple, Yam, Cassava, Maize, Sorghum, Shea nuts</td>
+          <td>Savannah woodland, shallow granite-derived soils</td>
+          <td>Salaga, Damongo</td>
+          <td>Proposed Agro-Industrial Processing Zone (Salaga); Savannah Farmers Brigade Mechanization Unit</td>
+        </tr>
+        <tr>
+          <td><b>North East</b></td>
+          <td>East Mamprusi, Kpalbe</td>
+          <td>Rice, Maize, Soybeans, Groundnuts, Pepper</td>
+          <td>Guinea Savannah woodland, coarse sandy loams</td>
+          <td>Gambaga, Walewale</td>
+          <td>Tamanaa Company Limited (12.5 mt/hr rice mill)</td>
+        </tr>
+        <tr>
+          <td><b>Upper West</b></td>
+          <td>Wa East, Wa West (Wechiau, Dorimon)</td>
+          <td>Groundnuts, Cowpea, Soybeans, Sorghum, Millet, Yam, Maize</td>
+          <td>Groundwater lateritic soils, Savannah Ochrosols</td>
+          <td>Wa, Wechiau</td>
+          <td>Village Savings and Loans Associations; local inventory credit centers</td>
+        </tr>
+        <tr>
+          <td><b>Upper East</b></td>
+          <td>Garu-Tempane, Builsa, Kassena/Nankana</td>
+          <td>Millet, Sorghum, Rice, Onions, Tomatoes, Sweet Potato</td>
+          <td>Red/brown sandy loams, coarse pale loams</td>
+          <td>Bolgatanga, Bawku, Garu</td>
+          <td>Northern Star Tomato Company (inactive); shea butter and groundnut oil mills</td>
+        </tr>
+        <tr>
+          <td><b>Bono</b></td>
+          <td>Sunyani, Banda, Dormaa Central, Wenchi</td>
+          <td>Cashew, Cocoa, Coffee, Oil Palm, Citrus, Maize, Cassava</td>
+          <td>Forest Ochrosols, Savanna Ochrosols</td>
+          <td>Sunyani, Sampa, Dormaa</td>
+          <td>Leading national cashew accumulation hub; local timber mills</td>
+        </tr>
+        <tr>
+          <td><b>Bono East</b></td>
+          <td>Atebubu-Amantin, Nkoranza</td>
+          <td>Maize, Yam, Cassava, Rice, Soybeans, Vegetables</td>
+          <td>Transitional Zone loams, Savannah woodland</td>
+          <td>Atebubu, Techiman</td>
+          <td>High-capacity commercial maize shellers; local gari and cassava processing</td>
+        </tr>
+        <tr>
+          <td><b>Ahafo</b></td>
+          <td>Asunafo South, Tano South</td>
+          <td>Cocoa, Oil Palm, Citrus, Plantain, Cassava, Maize, Vegetables</td>
+          <td>Fertile Forest Ochrosols, Moist semi-deciduous forest</td>
+          <td>Kukuom, Sankore</td>
+          <td>Concentrated cocoa buying companies; dry-season vegetable irrigation (Tano River)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading" id="southern">2.2 Southern Forest, Coastal Savannah, and Highland Regions</h3>
+
+    <p>The southern half of Ghana — encompassing <b>Ashanti, Western, Western North, Central, Eastern, Volta, Oti, and Greater Accra Regions</b> — is dominated by bimodal rainfall and diverse[...]
+
+    <p>The <b>major rainy season</b> (March to July) and <b>minor season</b> (September to November) support double-cropping for short-season annuals and provide consistent moisture for perennial[...]
+
+    <table class="wiki-table">
+      <caption>Table 3 — Southern Forest, Coastal, and Highland crop production summary</caption>
+      <thead>
+        <tr>
+          <th>Region</th>
+          <th>Key Districts</th>
+          <th>Dominant Crops</th>
+          <th>Soil / Vegetation</th>
+          <th>Key Markets</th>
+          <th>Processing Assets</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Ashanti</b></td>
+          <td>Ejura-Sekyedumase, Atwima Mponua, Sekyere Central</td>
+          <td>Cocoa, Oil Palm, Citrus, Maize, Yam, Plantain, Cassava</td>
+          <td>Forest Ochrosols, Semi-deciduous forest</td>
+          <td>Kumasi (Adum), Ejura</td>
+          <td>Jeduako Youth Mechanization Center (YEFFA); cocoa and palm kernel mills</td>
+        </tr>
+        <tr>
+          <td><b>Western</b></td>
+          <td>Nzema East, Ellembelle, Jomoro</td>
+          <td>Coconut, Rubber, Cocoa, Oil Palm, Cassava, Plantain</td>
+          <td>Acidic Forest Oxysols, wet rainforest</td>
+          <td>Axim, Elubo, Tarkwa</td>
+          <td>Coconut oil processing mills; rubber processing lines; Ankobra river transport</td>
+        </tr>
+        <tr>
+          <td><b>Western North</b></td>
+          <td>Juabeso, Sefwi-Wiawso</td>
+          <td>Cocoa, Coffee, Plantain, Cassava, Cocoyam</td>
+          <td>Wet semi-deciduous forest, highly organic Forest Ochrosols</td>
+          <td>Sefwi-Wiawso</td>
+          <td>High concentration of licensed cocoa buying warehouses; local timber milling</td>
+        </tr>
+        <tr>
+          <td><b>Central</b></td>
+          <td>Upper Denkyira, Assin North, Gomoa</td>
+          <td>Citrus, Pineapple, Cocoa, Cassava, Rice, Vegetables</td>
+          <td>Soil Ochrosols, acidic to neutral clay loams</td>
+          <td>Mankessim, Dunkwa-on-Offin</td>
+          <td>Ayensu Starch Company; Twifo Oil Palm Plantations (TOPP); Mankessim fruit schemes</td>
+        </tr>
+        <tr>
+          <td><b>Eastern</b></td>
+          <td>Afram Plains (Kwahu North), Birim North, Yilo Krobo</td>
+          <td>Maize, Yam, Cassava, Oil Palm, Cocoa, Citrus, Mango</td>
+          <td>Swedru-Nsaba series, Bekwai-Oda clays, Voltaian sandstones</td>
+          <td>Donkorkrom, Somanya, Ekye Amanfrom</td>
+          <td>Large-scale cocoa warehouses; mechanized irrigated rice flatlands; mango packing plants</td>
+        </tr>
+        <tr>
+          <td><b>Volta</b></td>
+          <td>Hohoe, Jasikan, South Tongu, Keta</td>
+          <td>Cocoa, Coffee, Oil Palm, Coconut, Irrigated Rice, Mango, Vegetables</td>
+          <td>Forest-savannah transitional soils, coastal clays</td>
+          <td>Ho, Kpando, Keta</td>
+          <td>Brazil Agro Business Group (7.5 mt/hr); HGL Ltd (5 mt/hr); IERD Consult (1.7 mt/hr)</td>
+        </tr>
+        <tr>
+          <td><b>Oti</b></td>
+          <td>Krachi West, Krachi Nchumuru, Nkwanta North/South</td>
+          <td>Yam (Puna), Cassava, Maize, Rice, Soybeans, Cowpea</td>
+          <td>Sandy clay loams (Techiman &amp; Kpelesawgu associations)</td>
+          <td>Kete-Krachi, Kpassa, Damanko</td>
+          <td>Worawora Rice Mill Ltd (3 mt/hr); local yam fufu powder and chip processing</td>
+        </tr>
+        <tr>
+          <td><b>Greater Accra</b></td>
+          <td>Dangme West, Ada, Ga West</td>
+          <td>Irrigated Rice, Tomato, Pepper, Okra, Watermelon, Asian Vegetables</td>
+          <td>Heavy-textured coastal clays, alluvial valley soils</td>
+          <td>Accra (Makola), Ashaiman</td>
+          <td>Kpone Poultry Value Chain Cold Storage; Ashaiman livestock market; greenhouse estates</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+</div>
+
+</body>
+</html>
